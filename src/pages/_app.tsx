@@ -1,12 +1,12 @@
-import { AppProps } from 'next/app';
-import { AuthProvider } from '@/contexts/AuthContext';
+import type { AppProps } from 'next/app';
 import { ApolloProvider } from '@apollo/client';
-import client from '@/lib/apolloClient';
+import apolloClient from '@/lib/apolloClient';
+import { AuthProvider } from '@/contexts/AuthContext'; // confirme o caminho exato no seu projeto (ex: @/contexts/AuthContext ou @/hooks/useAuth)
 import '@/styles/globals.css';
 
 export default function App({ Component, pageProps }: AppProps) {
   return (
-    <ApolloProvider client={client}>
+    <ApolloProvider client={apolloClient}>
       <AuthProvider>
         <Component {...pageProps} />
       </AuthProvider>
